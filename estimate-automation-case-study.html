@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Estimating Automation with Power Automate | Otakusoft</title>
+  <meta name="description" content="How Thai Morris built a Power Automate workflow that converts hierarchical Excel estimates into SharePoint records in about 30 seconds after detection." />
+  <link rel="canonical" href="https://otakusoft.org/estimate-automation-case-study.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="From hours of estimating work to a 30-second import" />
+  <meta property="og:description" content="How Thai Morris built a Power Automate workflow that converts hierarchical Excel estimates into SharePoint records in about 30 seconds after detection." />
+  <meta property="og:url" content="https://otakusoft.org/estimate-automation-case-study.html" />
+  <meta property="og:site_name" content="Otakusoft" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="design.css" />
+  <style>
+    header nav { padding-block: 1rem; }
+    .case-sections { display: grid; gap: 2rem; }
+    @media (min-width: 640px) {
+      .workflow-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://otakusoft.org/estimate-automation-case-study.html#article",
+      "headline": "From hours of estimating work to a 30-second import",
+      "description": "How Thai Morris built a Power Automate workflow that converts hierarchical Excel estimates into SharePoint records in about 30 seconds after detection.",
+      "mainEntityOfPage": "https://otakusoft.org/estimate-automation-case-study.html",
+      "author": {
+        "@type": "Person",
+        "name": "Thai Morris",
+        "url": "https://otakusoft.org/#about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://otakusoft.org/#organization",
+        "name": "Otakusoft",
+        "url": "https://otakusoft.org/"
+      },
+      "citation": "https://www.linkedin.com/pulse/i-cut-grueling-manual-estimating-process-from-hours-30-thai-morris-fktqc/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Otakusoft",
+          "item": "https://otakusoft.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Estimating automation case study",
+          "item": "https://otakusoft.org/estimate-automation-case-study.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="text-ink antialiased bg-white">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-white border rounded px-3 py-2 shadow">Skip to content</a>
+  <header class="bg-white border-b">
+    <nav class="mx-auto max-w-3xl px-4 py-4 sm:px-6" aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-3 text-sm">
+        <li><a class="underline hover:text-brand-700" href="./">Otakusoft</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Estimating automation case study</li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <article>
+      <div class="bg-slate-50 border-b">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6 py-12">
+          <p class="eyebrow">Power Automate · Excel · SharePoint</p>
+          <h1 class="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight">From hours of estimating work to a 30-second import</h1>
+          <p class="mt-5 text-lg text-slate-600">An estimate could take several hours to interpret and re-enter. I built a workflow that keeps Excel familiar for estimators and gives operations structured records they can use in SharePoint.</p>
+          <p class="mt-4 font-semibold">By <a class="underline hover:text-brand-700" href="./#about">Thai Morris</a></p>
+          <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="bg-white border border-slate-200 rounded-xl p-4">
+              <dt class="text-sm text-slate-600">Typical estimate value</dt>
+              <dd class="text-3xl font-extrabold">~$120,000</dd>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-4">
+              <dt class="text-sm text-slate-600">Import time after detection</dt>
+              <dd class="text-3xl font-extrabold">~30 seconds</dd>
+            </div>
+          </dl>
+          <p class="mt-4 text-sm text-slate-600">The production flow checks for new files every 15 minutes. Processing time starts when the flow detects the workbook.</p>
+        </div>
+      </div>
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 py-12 case-sections">
+        <section>
+          <h2 class="text-3xl font-extrabold">Why a spreadsheet import wasn’t enough</h2>
+          <p class="mt-3 text-slate-600">The workbook was organized the way estimators read it. A group heading set the context, activity headings broke the work into units, and the rows beneath them listed costs and hours. A blank group or activity cell often carried forward the previous heading. Importing each row independently would have lost those relationships.</p>
+        </section>
+        <section>
+          <h2 class="text-3xl font-extrabold">How I built the workflow</h2>
+          <ol class="mt-4 grid gap-4 workflow-steps">
+            <li class="border border-slate-200 rounded-xl p-4"><h3 class="font-bold">Detect the workbook</h3><p class="mt-2 text-slate-600">Watch a controlled SharePoint folder, locate the Excel table, and identify the quote and project.</p></li>
+            <li class="border border-slate-200 rounded-xl p-4"><h3 class="font-bold">Read rows in order</h3><p class="mt-2 text-slate-600">Remember the active group and activity so detail rows stay attached to the right work.</p></li>
+            <li class="border border-slate-200 rounded-xl p-4"><h3 class="font-bold">Write linked records</h3><p class="mt-2 text-slate-600">Store project, activity, and estimate details in SharePoint for downstream reporting and workflows.</p></li>
+          </ol>
+          <p class="mt-4 text-slate-600">Row order was essential. A labor row with an empty activity cell still belonged to the activity directly above it. Processing rows in sequence preserved that link and kept labor and equipment hours with the correct activity.</p>
+        </section>
+        <section>
+          <h2 class="text-3xl font-extrabold">What operations got</h2>
+          <p class="mt-3 text-slate-600">A representative workbook produced nine activity records and 14 detail records. The result could be queried without reopening the workbook and provided a foundation for timecards, quantity reporting, and Power BI. IT owned the flow and connections. Indexed SharePoint columns and batched operations supported routine lookups.</p>
+          <p class="mt-4"><a class="underline hover:text-brand-700 font-semibold" href="https://www.linkedin.com/pulse/i-cut-grueling-manual-estimating-process-from-hours-30-thai-morris-fktqc/">Read the original technical write-up on LinkedIn</a></p>
+        </section>
+        <section class="diagnostic-card">
+          <h2 class="text-xl font-bold">Have a spreadsheet your team still rekeys by hand?</h2>
+          <p class="mt-2 text-slate-600">Tell us how the workbook is used and where the handoff slows down.</p>
+          <a class="mt-4 inline-flex rounded-xl bg-brand-600 px-5 py-3 text-white font-semibold hover:bg-brand-700" href="./#contact">Request a consultation</a>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="py-12">
+    <nav class="mx-auto max-w-3xl px-4 sm:px-6 flex flex-wrap gap-4 text-sm" aria-label="Footer">
+      <a class="underline" href="./#cases">More case studies</a>
+      <a class="underline" href="privacy.html">Privacy</a>
+      <a class="underline" href="terms.html">Terms</a>
+    </nav>
+  </footer>
+</body>
+</html>

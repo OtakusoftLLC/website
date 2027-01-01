@@ -53,12 +53,24 @@ footer { border-top: 1px solid var(--line); }
 .hero > div:not(.hero-background) { position: relative; }
 .hero .grid { display: block; padding-bottom: clamp(4.75rem, 8vw, 7rem); }
 .hero h1 { max-width: 15ch; }
-.hero-background { position: absolute; inset: -15% 0 -5%; z-index: -2; pointer-events: none; }
+.hero-background { position: absolute; inset: -22% 0 -5%; z-index: -2; pointer-events: none; }
 .hero-background video { width: 100%; height: 100%; object-fit: cover; object-position: 65% center; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8, 20, 42, .98) 0%, rgba(8, 20, 42, .87) 43%, rgba(8, 20, 42, .3) 100%); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8, 20, 42, .98) 0%, rgba(8, 20, 42, .82) 42%, rgba(8, 20, 42, .12) 100%); }
 @media (max-width: 639px) {
-  .hero::after { background: rgba(8, 20, 42, .85); }
+  .hero::after { background: linear-gradient(180deg, rgba(8, 20, 42, .88), rgba(8, 20, 42, .77) 75%, rgba(8, 20, 42, .69)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-background { transform: none !important; }
+}
+
+.consultation-section {
+  background: linear-gradient(rgba(13, 30, 59, .72), rgba(13, 30, 59, .8)),
+    #102345 url("images/consultation-background.svg") center / cover no-repeat;
+}
+.consultation-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 4vw, 2.25rem);
+  box-shadow: 0 20px 55px rgba(3, 12, 30, .48);
 }

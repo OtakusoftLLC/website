@@ -73,7 +73,6 @@ function enableFormSubmission(formId, statusId, confirmation) {
   });
 }
 
-enableFormSubmission('diagnostic-form', 'diagnostic-status', 'Thanks. We received your diagnostic request.');
 enableFormSubmission('contact-form', 'contact-status', 'Thanks. We received your consultation request.');
 
 const heroVideo = document.getElementById('hero-video');
@@ -85,7 +84,7 @@ let animationFrame = 0;
 function updateParallax() {
   animationFrame = 0;
   if (reducedMotion.matches) return;
-  const offset = Math.min(window.scrollY * 0.16, hero.offsetHeight * 0.13);
+  const offset = Math.min(Math.max(window.scrollY, 0), hero.offsetHeight) * 0.55;
   heroBackground.style.transform = `translateY(${offset}px)`;
 }
 
@@ -114,3 +113,17 @@ function syncHeroMotion() {
 reducedMotion.addEventListener('change', syncHeroMotion);
 window.addEventListener('scroll', scheduleParallax, { passive: true });
 syncHeroMotion();
+
+const consultationCard = document.querySelector('.consultation-card');
+if (consultationCard && 'IntersectionObserver' in window) {
+  const consultationObserver = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    if (reducedMotion.matches || consultationCard.contains(document.activeElement)) return;
+    consultationCard.animate([
+      { transform: 'translateY(18px)', opacity: 0.88 },
+      { transform: 'translateY(0)', opacity: 1 }
+    ], { duration: 520, easing: 'ease-out' });
+  }, { threshold: 0.12 });
+  consultationObserver.observe(consultationCard);
+}
